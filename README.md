@@ -1,68 +1,209 @@
-# Duplicate Listing Finder
+# 🔍 Duplicate Listing Finder – Listing Atlas
 
-A small, dependency-free matching service and review dashboard for the 500 marketplace listings in `listings.csv`.
+**A Smart Product Catalog Intelligence Platform for Duplicate Listing Detection**
 
-## The problem
+Listing Atlas is a web-based catalog intelligence application designed to identify, organize, and analyze duplicate product listings across e-commerce catalogs. It groups similar product listings, displays matching information, and helps users explore product relationships through an interactive dashboard.
 
-Sellers describe the same product in different ways: they reorder words, add promotional copy, make typos, and move attributes between the title and details. At the same time, two listings can look alike and still refer to different products. A phone with different storage, a shoe in a different size, or a two-pack instead of a single item must not be silently collapsed into one product.
+The application processes product listing data from CSV files and presents organized product groups with listing counts and matching confidence scores.
 
-This project therefore treats duplicate detection as **product identity plus variant resolution**. Text similarity helps a human recognize a listing, but the matching key is based on the brand, an extracted model, and the attributes that distinguish a sellable variant.
+---
 
-## Run it
+## 📌 Project Overview
 
-Requires Node.js 18 or newer. There are no package installs or external services.
+In e-commerce marketplaces, the same product can appear multiple times under different product titles, descriptions, or listing details.
 
-```powershell
+Managing these duplicate listings manually can be time-consuming and inefficient.
+
+**Duplicate Listing Finder** addresses this problem by analyzing product catalog data, identifying similar listings, and organizing them into product groups.
+
+The application provides a centralized dashboard to explore product groups, review matching results, and export grouped catalog data.
+
+---
+
+## ✨ Key Features
+
+- **Duplicate Listing Detection:** Identifies potentially duplicate product listings.
+- **Product Grouping:** Organizes related listings into inferred product groups.
+- **Matching Confidence:** Displays confidence scores for product matches.
+- **Interactive Dashboard:** Provides an organized interface for exploring catalog information.
+- **Product Search:** Search for specific products within the catalog.
+- **Category Filtering:** Filter products based on their categories.
+- **Group Filtering:** Explore different product groups.
+- **CSV Data Processing:** Reads product information from CSV datasets.
+- **CSV Export:** Export product group information for further analysis.
+- **Catalog Overview:** Displays listing statistics, distinct products, and duplicate groups.
+
+---
+
+## 🖥️ Application Dashboard
+
+The dashboard provides an overview of the product catalog, including:
+
+| Metric | Demo Dataset |
+|---|---:|
+| Total Listings Analyzed | 500 |
+| Distinct Products | 180 |
+| Duplicate Groups | 113 |
+
+*These figures represent the demo dataset shown in the application and may change when the input data changes.*
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive interface |
+| JavaScript | Frontend functionality and application logic |
+| Node.js | Server-side JavaScript runtime |
+| CSV | Product catalog data storage and processing |
+| Git & GitHub | Version control and project hosting |
+| Visual Studio Code | Development environment |
+
+---
+
+## 📂 Project Structure
+
+```text
+Duplicate-Listing-Finder/
+│
+├── client.js
+├── index.html
+├── styles.css
+├── server.js
+├── matcher.js
+│
+├── listings.csv
+├── groups.csv
+│
+├── Duplicate Listing Finder.pdf
+├── README.md
+│
+└── .gitignore
+```
+
+### File Descriptions
+
+| File | Description |
+|---|---|
+| `client.js` | Handles client-side application functionality. |
+| `index.html` | Main HTML page of the application. |
+| `styles.css` | Contains application styling. |
+| `server.js` | Handles server-side functionality. |
+| `matcher.js` | Contains product matching logic. |
+| `listings.csv` | Source product listing dataset. |
+| `groups.csv` | Product grouping data. |
+| `README.md` | Project documentation. |
+
+---
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Git](https://git-scm.com/)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/Duplicate-Listing-Finder.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd Duplicate-Listing-Finder
+```
+
+### Step 3: Open the Project in VS Code
+
+```bash
+code .
+```
+
+### Step 4: Start the Application
+
+Open the VS Code terminal and execute:
+
+```bash
 node server.js
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The service reads `listings.csv` on each analysis run and generates `groups.csv`. The dashboard lets you inspect matched seller listings, search and filter groups, review confidence, see category coverage, re-run matching, and download the required CSV.
+### Step 5: Open in Browser
 
-To generate the CSV without starting the dashboard:
+Open the local URL displayed in your terminal.
 
-```powershell
-node -e "require('./matcher').runMatching()"
+For example:
+
+```text
+http://127.0.0.1:4173
 ```
 
-## Deliverables
+---
 
-- `matcher.js` parses the input CSV, extracts product models and variant attributes, groups listings, computes summary metrics, and writes the output.
-- `server.js` exposes the matcher to the dashboard using Node's built-in HTTP server.
-- `index.html`, `styles.css`, and `client.js` provide a responsive catalog review interface with expandable evidence for each group.
-- `groups.csv` contains exactly one `id,group_id` row per source listing. Every group uses the lexicographically smallest listing ID in that group as its stable identifier; singletons keep their own ID.
-- `listings.csv` is the supplied input dataset.
+## 🔄 Application Workflow
 
-## Matching approach
+1. **Data Input:** Product listing information is provided through CSV files.
+2. **Data Processing:** The application reads and processes the product catalog.
+3. **Product Matching:** The matching engine analyzes product listings to identify potential duplicates.
+4. **Product Grouping:** Related listings are organized into product groups.
+5. **Confidence Analysis:** Matching confidence information is displayed.
+6. **Dashboard Visualization:** Users explore product groups, search listings, and apply filters.
+7. **Data Export:** Users can export grouped product information as a CSV file.
 
-1. Parse standard quoted CSV fields, including commas inside listing titles.
-2. Normalize case, punctuation, diacritics and whitespace for matching while preserving the original title and seller data for review.
-3. Extract a brand-aware model identity (for example, `Nexa P7 Pro`, `Trekline Runner 4`, or `Pristine QuickBoil`). Model patterns prioritize longer names, so `P7 Pro` is not interpreted as `P7` and `Z5s` is not interpreted as `Z5`.
-4. Build a variant signature from available evidence such as RAM and storage, color, shoe size, bedsheet size, wattage, bottle volume, appliance capacity, watch face size and pack count. Conflicting known values naturally produce separate groups.
-5. If a listing omits a variant attribute, fill it from the rest of the file only when its known attributes are compatible with exactly one observed variant signature. Ambiguous or unidentified products stay separate rather than being forced into a risky merge.
-6. Report an evidence score for each group and an average across groups. Known model and variant signals score higher than unresolved titles. These scores are transparent rule-based evidence tiers, **not calibrated probabilities**.
+---
 
-The engine uses explicit brand/model rules for the provided catalog. This is a deliberate precision-first baseline for the exercise. New brands and model formats should be added through reviewed extraction rules or a controlled candidate-review workflow; the code does not pretend that one generic fuzzy-title threshold can safely handle every category.
+## 🎯 Use Cases
 
-## Output and metrics
+- E-commerce product catalog management.
+- Duplicate product identification.
+- Marketplace listing organization.
+- Product data quality improvement.
+- Catalog intelligence and analysis.
+- Reducing manual catalog management efforts.
 
-The required `groups.csv` contains only `id` and `group_id`, as specified in the brief. The dashboard also reports:
+---
 
-- **Distinct products:** number of inferred groups, including single-listing groups.
-- **Duplicate groups:** groups with at least two listings.
-- **Listings clustered:** listings that belong to a duplicate group.
-- **Match confidence:** average group evidence score, rounded to a whole percent.
+## 🚀 Future Enhancements
 
-Expanding a group shows the original title, listing ID, seller and price that support the match. This makes both a match and a questionable result reviewable.
+- Integrate Machine Learning-based product similarity models.
+- Implement NLP-based product title and description comparison.
+- Add image-based product similarity detection.
+- Improve matching accuracy using product attributes.
+- Introduce advanced analytics and reporting.
+- Support larger product catalogs and additional data formats.
+- Add manual review and duplicate group management.
 
-## Design note: 20 million listings and 100,000 new listings per day
+---
 
-- **Normalize at ingestion.** Clean casing, punctuation, units and known misspellings. Extract brand, model and category into a canonical product record while retaining the seller's original text.
-- **Generate candidates cheaply.** Index brand, model tokens and category to find a small set of likely neighbors. Do not compare every new listing with all 20 million records.
-- **Compare identity and variant.** Score title similarity alongside structured attributes such as storage, size, color, capacity and pack count. Treat conflicting variant values as a strong reason to keep products apart.
-- **Use confidence gates.** Auto-merge only high-confidence pairs. Send borderline cases to a review queue and track false merges separately from missed duplicates.
-- **Scale for daily arrivals.** Process new listings through an idempotent queue in batches, partition candidate search by category or brand, and update only affected product clusters.
-- **Keep clusters explainable.** Store evidence, confidence, model version and merge history for each decision. Monitor drift and review samples so matching rules can improve without losing auditability.
+## 💡 Project Highlights
 
-## Trade-offs and next steps
+- Developed a web-based product catalog intelligence application.
+- Implemented a product matching and grouping workflow.
+- Worked with CSV-based product catalog data.
+- Designed an interactive dashboard for exploring matching results.
+- Integrated frontend and server-side JavaScript components.
 
-This baseline favors avoiding false merges. A title with a new brand/model pattern will be left as a lower-confidence singleton until the model rule is reviewed. The variant dictionary is intentionally compact and tailored to the supplied data; a production service would use category-specific schemas, multilingual aliases, model catalogs, calibrated pair scores, human review, and cluster-level merge/split controls. The demo processes this 500-row file synchronously; the scale design above is a production architecture, not a claim that this small server handles marketplace traffic.
+---
+
+## 👩‍💻 Author
+
+**Dhruvi Modi**
+
+Computer Engineering Student | AI/ML Enthusiast
+
+- GitHub: [Your GitHub Profile](https://github.com/modidhruvi23)
+- LinkedIn: [Your LinkedIn Profile](www.linkedin.com/in/dhruvi-modi-18a41a353)
+
+---
+
+⭐ If you find this project interesting, consider giving this repository a star!
+
+**Duplicate Listing Finder – Making Product Catalogs Smarter and More Organized.**

@@ -200,7 +200,7 @@ http://127.0.0.1:4173
 Computer Engineering Student | AI/ML Enthusiast
 
 - GitHub: [Your GitHub Profile](https://github.com/modidhruvi23)
-- LinkedIn: [Your LinkedIn Profile](www.linkedin.com/in/dhruvi-modi-18a41a353)
+
 
 ---
 

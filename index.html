@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Listing Atlas — Duplicate Listing Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Listing Atlas overview">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9.5 16 5l9 4.5v13L16 27l-9-4.5v-13Z"/><path d="m7.5 9.7 8.5 4.4 8.5-4.4M16 14v12"/></svg></span>
+        <span><strong>listing atlas</strong><small>catalog intelligence</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-avatar">M</span><span class="workspace-copy"><strong>Marketplace</strong><small>Product operations</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Workspace">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="groups"><span class="nav-icon">▦</span> Product groups <span class="nav-count" id="nav-group-count">—</span></button>
+        <button class="nav-item" data-view="method"><span class="nav-icon">⌘</span> How it works</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="engine-card"><span class="engine-pulse"></span><div><strong>Matching engine</strong><small>Rules + attribute checks</small></div><span class="engine-live">LIVE</span></div>
+        <div class="profile"><span class="profile-avatar">D</span><span><strong>Dhruvi</strong><small>Technical candidate</small></span><span class="profile-dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Catalog tools</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="top-actions"><span class="dataset-chip"><span class="tiny-dot"></span> Demo dataset <span class="chip-divider"></span> 500 listings</span><button class="avatar-button" aria-label="Profile">D</button></div>
+      </header>
+
+      <div class="page-content" id="view-overview">
+        <section class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> CATALOG QUALITY <span class="eyebrow-period">· RUN 001</span></div><h1>Duplicate listing finder</h1><p>One product, many sellers. Bring the catalog back into focus.</p></div>
+          <div class="heading-actions"><span class="last-run"><span class="status-dot"></span> <span id="run-label">Ready to analyze</span></span><button class="button button-quiet" id="rerun-button"><span class="refresh-icon">↻</span> Re-run match</button><a class="button button-primary" href="/groups.csv" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14v2h12v-2"/></svg> Export groups.csv</a></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Match summary">
+          <article class="metric-card metric-primary"><div class="metric-top"><span>Distinct products</span><span class="metric-icon icon-indigo">▦</span></div><div class="metric-value" id="metric-products">—</div><div class="metric-foot"><span class="metric-foot-dot indigo-dot"></span> from <b id="metric-total-inline">500</b> marketplace listings</div><div class="metric-spark spark-indigo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Duplicate groups</span><span class="metric-icon icon-teal">⧉</span></div><div class="metric-value" id="metric-duplicates">—</div><div class="metric-foot"><span class="metric-foot-dot teal-dot"></span> contain two or more listings</div><div class="metric-spark spark-teal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Listings clustered</span><span class="metric-icon icon-amber">↗</span></div><div class="metric-value"><span id="metric-clustered">—</span><small class="metric-unit"> / <span id="metric-total">500</span></small></div><div class="metric-foot"><span class="metric-foot-dot amber-dot"></span><span id="metric-cluster-rate">—</span> of all listings in a duplicate group</div><div class="metric-progress"><span id="cluster-progress"></span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Match confidence</span><span class="metric-icon icon-violet">✳</span></div><div class="metric-value"><span id="metric-confidence">—</span><small class="metric-unit">%</small></div><div class="metric-foot"><span class="metric-foot-dot violet-dot"></span> average confidence across groups</div><div class="confidence-track"><span id="confidence-progress"></span></div></article>
+        </section>
+
+        <section class="insight-strip"><span class="insight-icon">✦</span><span><strong>Attribute-aware matching</strong> protects meaningful differences like storage, color, capacity and bundle size.</span><button data-view="method" class="text-link">See the approach <span>→</span></button></section>
+
+        <div class="content-grid">
+          <section class="panel groups-panel">
+            <div class="panel-heading"><div><div class="section-kicker">MATCH RESULTS</div><h2>Product groups <span class="heading-count" id="result-count">—</span></h2></div><button class="icon-button" aria-label="More options">···</button></div>
+            <div class="filter-row"><label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg><input id="search-input" placeholder="Search product or listing ID" type="search"></label><label class="select-wrap"><select id="category-filter"><option value="all">All categories</option></select><span>⌄</span></label><label class="select-wrap"><select id="group-filter"><option value="all">All groups</option><option value="duplicates">Duplicates only</option><option value="singletons">Single listings</option></select><span>⌄</span></label></div>
+            <div class="table-head"><span>PRODUCT / MATCHED LISTINGS</span><span>CATEGORY</span><span>LISTINGS</span><span>CONFIDENCE</span><span></span></div>
+            <div id="group-list" class="group-list"><div class="loading-state"><span class="spinner"></span> Reading listing catalog…</div></div>
+            <div class="table-footer"><span id="showing-count">Loading groups</span><div class="pager"><button id="prev-page" aria-label="Previous page" disabled>←</button><span id="page-label">1 / 1</span><button id="next-page" aria-label="Next page" disabled>→</button></div></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel coverage-panel"><div class="panel-heading compact-heading"><div><div class="section-kicker">DATASET SHAPE</div><h2>Category coverage</h2></div><span class="mini-menu">···</span></div><div id="category-chart" class="category-chart"></div><div class="coverage-footer"><span class="coverage-total-dot"></span><span><b id="category-total">500</b> listings scanned</span></div></section>
+            <section class="review-card"><div class="review-top"><span class="review-icon">◎</span><span class="review-badge">QUALITY CHECK</span></div><h3>A cautious match is a better match.</h3><p>High confidence scores reflect matches with a recognizable model and enough attributes to keep variants separate.</p><div class="review-stat"><span class="review-stat-mark">✓</span><span><b id="high-confidence-count">—</b> groups have strong product signals</span></div><button class="review-action" data-view="method">Explore matching logic <span>→</span></button></section>
+            <section class="source-card"><span class="source-icon">↳</span><div><strong>Source file</strong><span>listings.csv <i>·</i> UTF-8 CSV</span></div><span class="source-check">✓</span></section>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>LISTING ATLAS <i>·</i> TECHNICAL EXERCISE</span><span>Built for accurate catalog grouping <span class="footer-spark">✳</span></span></footer>
+      </div>
+
+      <div class="page-content hidden" id="view-groups">
+        <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CATALOG EXPLORER</div><h1>Product groups</h1><p>Browse every inferred product and the listings that belong to it.</p></div><a class="button button-primary" href="/groups.csv" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14v2h12v-2"/></svg> Export groups.csv</a></section>
+        <section class="metric-grid compact-metrics" id="group-summary"></section>
+        <section class="panel explorer-panel"><div class="panel-heading"><div><div class="section-kicker">FULL CATALOG</div><h2>All inferred products <span class="heading-count" id="all-count">—</span></h2></div></div><div class="filter-row"><label class="search-box"><svg viewBox="0 0 20 20"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4 4"/></svg><input class="search-sync" placeholder="Search product or listing ID" type="search"></label><label class="select-wrap"><select class="category-sync"><option value="all">All categories</option></select><span>⌄</span></label><label class="select-wrap"><select class="group-sync"><option value="all">All groups</option><option value="duplicates">Duplicates only</option><option value="singletons">Single listings</option></select><span>⌄</span></label></div><div class="table-head"><span>PRODUCT / MATCHED LISTINGS</span><span>CATEGORY</span><span>LISTINGS</span><span>CONFIDENCE</span><span></span></div><div id="all-group-list" class="group-list"></div><div class="table-footer"><span id="all-showing-count"></span><div class="pager"><button id="all-prev-page" aria-label="Previous page" disabled>←</button><span id="all-page-label">1 / 1</span><button id="all-next-page" aria-label="Next page" disabled>→</button></div></div></section>
+      </div>
+
+      <div class="page-content hidden" id="view-method">
+        <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MATCHING APPROACH</div><h1>Built for the right match.</h1><p>Product identity comes first. Similar words are only one signal.</p></div><span class="method-stamp">DESIGN NOTE <span>·</span> 01</span></section>
+        <section class="method-hero"><div class="method-hero-copy"><span class="method-overline">FROM 500 LISTINGS TO A CLEANER CATALOG</span><h2>Resolve the product.<br><em>Respect the variant.</em></h2><p>The matcher extracts a recognizable product model, then checks the attributes that change what a shopper is buying.</p></div><div class="identity-card"><div class="identity-label">LISTING SIGNALS</div><div class="signal-row"><span class="signal-symbol signal-brand">B</span><span><b>Brand + model</b><small>Nexa · P7 Pro</small></span><span class="signal-check">✓</span></div><div class="signal-row"><span class="signal-symbol signal-variant">V</span><span><b>Variant attributes</b><small>8 GB · 256 GB · Black</small></span><span class="signal-check">✓</span></div><div class="identity-divider"></div><div class="identity-result"><span>PRODUCT IDENTITY</span><b>Nexa P7 Pro <span>·</span> Black / 8 + 256 GB</b><small>Exact model and variant key</small></div></div></section>
+        <section class="design-note-section"><div class="design-intro"><div class="section-kicker">THE DESIGN NOTE</div><h2>When the catalog reaches 20 million.</h2><p>Six choices keep daily matching reliable as the dataset grows.</p></div><div class="design-list">
+          <article class="design-item"><span class="design-number">01</span><div><h3>Normalize at ingestion</h3><p>Clean casing, punctuation, units and known misspellings. Extract brand, model and category into a canonical product record while retaining the seller's original text.</p></div><span class="design-tag">INGESTION</span></article>
+          <article class="design-item"><span class="design-number">02</span><div><h3>Generate candidates cheaply</h3><p>Use a search index over brand, model tokens and category to find a small set of likely neighbors. Avoid comparing every new listing against all 20 million.</p></div><span class="design-tag">RETRIEVAL</span></article>
+          <article class="design-item"><span class="design-number">03</span><div><h3>Compare identity and variant</h3><p>Score title similarity alongside structured attributes such as storage, size, color, capacity and pack count. Treat conflicting variant values as a strong reason to keep products apart.</p></div><span class="design-tag">PRECISION</span></article>
+          <article class="design-item"><span class="design-number">04</span><div><h3>Use confidence gates</h3><p>Auto-merge only high-confidence pairs. Send borderline cases to a review queue and track false merges separately from missed duplicates.</p></div><span class="design-tag">QUALITY</span></article>
+          <article class="design-item"><span class="design-number">05</span><div><h3>Scale for 100,000 arrivals a day</h3><p>Process listings through a queue in idempotent batches, partition candidate search by category or brand, and update only affected product clusters.</p></div><span class="design-tag">THROUGHPUT</span></article>
+          <article class="design-item"><span class="design-number">06</span><div><h3>Keep clusters explainable</h3><p>Store the evidence, confidence, model version and merge history for each decision. Monitor drift and review samples so rules can improve without losing auditability.</p></div><span class="design-tag">OPERATIONS</span></article>
+        </div></section>
+        <section class="method-footnote"><span class="footnote-icon">i</span><p><b>Current implementation</b> uses deterministic, brand-aware model and variant extraction on the supplied 500-row file. It writes one stable group assignment per listing to <code>groups.csv</code>.</p><a href="/groups.csv" download>Download output <span>→</span></a></section>
+      </div>
+    </main>
+  </div>
+  <script src="/client.js"></script>
+</body>
+</html>
